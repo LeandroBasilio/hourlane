@@ -7,18 +7,20 @@ export const dynamic = "force-dynamic";
 
 const isPublic = process.env.SITE_LAUNCH_READY === "true";
 
+const title = "Hourlane — Kundengewinnung, CRM & ROI-Strategie";
+const description =
+  "Hourlane verbindet Performance-Marketing, CRM-Implementierung und monatliche Wirtschaftlichkeitsanalyse. Für Unternehmen, die Anfragen in Aufträge verwandeln.";
+
 export const metadata: Metadata = {
   title: {
-    default: "Hourlane — Weniger Büroarbeit. Klarere Abläufe.",
+    default: title,
     template: "%s | Hourlane",
   },
-  description:
-    "KI-Automatisierung für Sanitär-, Heizungs- und Klimabetriebe. Anfragen ordnen, Rückrufe koordinieren und Angebote im Blick behalten. Gemeinsam mit Ihrem Team.",
+  description,
   robots: { index: isPublic, follow: isPublic },
   openGraph: {
-    title: "Hourlane — Mehr Zeit fürs Wesentliche.",
-    description:
-      "Klare Abläufe für Ihr Büro. Automatisierung für Sanitär-, Heizungs- und Klimabetriebe.",
+    title,
+    description,
     locale: "de_DE",
     type: "website",
     siteName: "Hourlane",

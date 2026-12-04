@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { after, before, beforeEach, describe, test } from "node:test";
 import { Pool } from "pg";
 import { handleLeadSubmission } from "../src/lib/server/lead-handler";
@@ -104,6 +104,8 @@ describe(
       const data = payload({
         name: "  Testperson  ",
         email: "TEST@example.test",
+        industry: "industrie",
+        serviceInterest: "strategie",
       });
       const result = await handleLeadSubmission(request(data));
       assert.equal(result.status, 201);
@@ -116,10 +118,55 @@ describe(
       assert.equal(saved.rowCount, 1);
       assert.equal(saved.rows[0].name, "Testperson");
       assert.equal(saved.rows[0].email, "test@example.test");
+      assert.equal(saved.rows[0].industry, "industrie");
+      assert.equal(saved.rows[0].service_interest, "strategie");
       assert.equal(saved.rows[0].status, "open");
       assert.equal(saved.rows[0].privacy_notice_version, "2026-10-14-draft");
       assert.equal(saved.rows[0].delete_after, null);
       assert.equal("ip" in saved.rows[0], false);
+      assert.equal((await handleLeadSubmission(request(data))).status, 200);
+      const changed = await handleLeadSubmission(
+        request({ ...data, serviceInterest: "integration" }),
+      );
+      assert.equal(changed.status, 409);
+    });
+
+    test("older enquiries can be retried after adding service selection", async () => {
+      const lead = payload();
+      const priorDigest = createHash("sha256")
+        .update(
+          JSON.stringify([
+            lead.name,
+            lead.email,
+            lead.company,
+            lead.industry,
+            lead.challenge,
+          ]),
+        )
+        .digest("hex");
+      await admin.query(
+        `INSERT INTO hourlane.leads
+         (id, request_id, payload_digest, name, email, company, industry, challenge, privacy_notice_version)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+        [
+          randomUUID(),
+          lead.requestId,
+          priorDigest,
+          lead.name,
+          lead.email,
+          lead.company,
+          lead.industry,
+          lead.challenge,
+          "2026-10-14-draft",
+        ],
+      );
+      assert.equal((await handleLeadSubmission(request(lead))).status, 200);
+      const saved = await admin.query(
+        "SELECT industry, service_interest FROM hourlane.leads",
+      );
+      assert.deepEqual(saved.rows, [
+        { industry: "shk", service_interest: null },
+      ]);
     });
 
     test("simultaneous identical retries create one row and consume one rate-limit slot", async () => {

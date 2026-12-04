@@ -35,7 +35,7 @@ export function getLeadCaptureConfig(): LeadCaptureConfig | null {
     if (app.protocol !== "https:" && !(loopback && app.protocol === "http:"))
       return null;
     const privacyNoticeVersion =
-      process.env.PRIVACY_NOTICE_VERSION || "2026-10-14-draft";
+      process.env.PRIVACY_NOTICE_VERSION || "2026-12-04-draft";
     if (!/^[a-zA-Z0-9._-]{1,80}$/.test(privacyNoticeVersion)) return null;
     // Public collection requires an explicit launch decision, including in preview deployments.
     if (

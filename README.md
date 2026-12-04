@@ -1,14 +1,14 @@
 # Hourlane
 
-AI Automation Agency
+Hourlane unterstützt Unternehmen mit beratungs- und angebotsbasiertem Vertrieb bei der Kundengewinnung. Die Website stellt drei Leistungen vor.
 
-A project focused on building a professional AI automation agency that helps businesses automate workflows, improve efficiency, and save time.
-
-The website and services will be developed using Codex.
+- **Leadgenerierung und Performance-Marketing** für passende Anfragen über Anzeigen und Landingpages.
+- **Systemintegration und CRM-Implementierung** für die Übergabe, Zuständigkeit und Nachverfolgung.
+- **Monatliche ROI-Strategie** für den Abgleich von Akquisekosten und Auftragsdeckungsbeiträgen.
 
 ## Projektstand
 
-Stand: 14. Oktober 2026. Hourlane als Arbeitsname, SHK als erste Zielgruppe und Next.js/PostgreSQL wurden freigegeben. Die responsive Website und die lokale Lead-Erfassung sind implementiert. Die ursprüngliche README-Einleitung bleibt oben erhalten.
+Die Website ist branchenübergreifend ausgerichtet. Die interaktive Demo enthält fiktive Beispiele aus IT-Dienstleistung, Weiterbildung und technischem Service. Das Anfrageformular erfasst Branche und Leistungsinteresse optional. Für bestehende Datenbanken vor dem Start der neuen Version `npm run db:migrate` ausführen. Die folgenden Planungsdokumente beschreiben den ursprünglichen SHK-Einstieg.
 
 - [Geschäftsmodell, Zielgruppe, Angebote und offene Entscheidungen](docs/foundation-plan.md)
 - [Namensauswahl und visuelle Identität](docs/brand-direction.md)

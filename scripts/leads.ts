@@ -63,7 +63,7 @@ if (invalid || !(isExport || isIdMutation || isPurge)) {
     try {
       if (isExport) {
         const result = await pool.query(
-          `SELECT id, name, email, company, industry, challenge, created_at,
+          `SELECT id, name, email, company, industry, service_interest, challenge, created_at,
            privacy_notice_version, status, closed_at, delete_after
            FROM hourlane.leads ${id ? "WHERE id = $1" : ""} ORDER BY created_at`,
           id ? [id] : [],
