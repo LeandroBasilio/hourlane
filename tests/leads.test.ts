@@ -26,6 +26,7 @@ test("schema normalizes inputs and drops unknown fields without requiring two na
     leadFormSchema.parse({ ...valid, industry: undefined }).industry,
     "",
   );
+  assert.equal(result.serviceInterest, "");
 });
 
 test("schema validates lengths, enums, control characters, and request identifiers", () => {
@@ -34,6 +35,7 @@ test("schema validates lengths, enums, control characters, and request identifie
     { email: "invalid" },
     { company: "x" },
     { industry: "invalid" },
+    { serviceInterest: "invalid" },
     { challenge: "short" },
     { challenge: "x".repeat(2001) },
     { challenge: "Control\u0000character" },
@@ -47,6 +49,27 @@ test("schema validates lengths, enums, control characters, and request identifie
       .success,
     false,
   );
+});
+
+test("enquiries accept the public industries and each service area", () => {
+  for (const industry of [
+    "dienstleistung",
+    "handel",
+    "handwerk",
+    "industrie",
+    "technologie",
+    "sonstiges",
+  ]) {
+    for (const serviceInterest of ["marketing", "integration", "strategie"]) {
+      const lead = leadFormSchema.parse({
+        ...valid,
+        industry,
+        serviceInterest,
+      });
+      assert.equal(lead.industry, industry);
+      assert.equal(lead.serviceInterest, serviceInterest);
+    }
+  }
 });
 
 test("configuration is fail-closed and public capture needs explicit legal readiness", () => {

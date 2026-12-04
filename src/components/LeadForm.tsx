@@ -2,17 +2,10 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { leadFormSchema } from "@/lib/leads/schema";
+import { leadFormSchema, type LeadFormValues } from "@/lib/leads/schema";
 import styles from "./LeadForm.module.css";
 
-type FormValues = {
-  name: string;
-  email: string;
-  company: string;
-  industry: "" | "shk" | "handwerk" | "dienstleistung" | "sonstiges";
-  challenge: string;
-  website: string;
-};
+type FormValues = LeadFormValues & { website: string };
 
 type FieldName = Exclude<keyof FormValues, "website">;
 type FieldErrors = Partial<Record<FieldName, string>>;
@@ -23,6 +16,7 @@ const initialValues: FormValues = {
   email: "",
   company: "",
   industry: "",
+  serviceInterest: "",
   challenge: "",
   website: "",
 };
@@ -32,6 +26,7 @@ const fieldOrder: FieldName[] = [
   "email",
   "company",
   "industry",
+  "serviceInterest",
   "challenge",
 ];
 
@@ -271,10 +266,9 @@ export default function LeadForm({ enabled }: { enabled: boolean }) {
               />
             </svg>
           </span>
-          <p className={styles.eyebrow}>Der erste Schritt ist gemacht</p>
           <h3>Ihre Anfrage ist angekommen.</h3>
           <p>
-            Danke für den Einblick in Ihren Betriebsalltag. Wir sehen uns Ihre
+            Danke für den Einblick in Ihr Unternehmen. Wir sehen uns Ihre
             Angaben an und melden uns über die angegebene E-Mail-Adresse bei
             Ihnen.
           </p>
@@ -302,11 +296,10 @@ export default function LeadForm({ enabled }: { enabled: boolean }) {
               <strong>
                 Das Anfrageformular ist noch nicht freigeschaltet.
               </strong>
-              <p>Aktuell können hier noch keine Anfragen gesendet werden.</p>
             </div>
           )}
           <p className={styles.formNote}>
-            Alle Felder sind Pflichtfelder, außer „Branche“.
+            Branche und Leistungsbereich sind freiwillige Angaben.
           </p>
           <fieldset
             className={styles.fieldset}
@@ -348,12 +341,12 @@ export default function LeadForm({ enabled }: { enabled: boolean }) {
                   onChange={(event) => updateValue("email", event.target.value)}
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={describedBy("email")}
-                  placeholder="name@betrieb.de"
+                  placeholder="name@unternehmen.de"
                 />
                 {fieldError("email")}
               </div>
               <div className={styles.field}>
-                <label htmlFor={fieldId("company")}>Ihr Betrieb</label>
+                <label htmlFor={fieldId("company")}>Ihr Unternehmen</label>
                 <input
                   id={fieldId("company")}
                   name="company"
@@ -368,7 +361,7 @@ export default function LeadForm({ enabled }: { enabled: boolean }) {
                   }
                   aria-invalid={Boolean(errors.company)}
                   aria-describedby={describedBy("company")}
-                  placeholder="Name Ihres Betriebs"
+                  placeholder="Unternehmensname"
                 />
                 {fieldError("company")}
               </div>
@@ -390,16 +383,49 @@ export default function LeadForm({ enabled }: { enabled: boolean }) {
                   aria-describedby={describedBy("industry")}
                 >
                   <option value="">Bitte auswählen</option>
-                  <option value="shk">Sanitär, Heizung & Klima</option>
-                  <option value="handwerk">Anderes Handwerk</option>
-                  <option value="dienstleistung">Dienstleistung</option>
-                  <option value="sonstiges">Sonstiges</option>
+                  <option value="dienstleistung">
+                    Beratung und Dienstleistung
+                  </option>
+                  <option value="handel">Handel</option>
+                  <option value="handwerk">Handwerk und Bau</option>
+                  <option value="industrie">Industrie und Produktion</option>
+                  <option value="technologie">IT und Software</option>
+                  <option value="sonstiges">Andere Branche</option>
                 </select>
                 {fieldError("industry")}
               </div>
               <div className={`${styles.field} ${styles.fullWidth}`}>
+                <label htmlFor={fieldId("serviceInterest")}>
+                  Leistungsbereich{" "}
+                  <span className={styles.optional}>(optional)</span>
+                </label>
+                <select
+                  id={fieldId("serviceInterest")}
+                  name="serviceInterest"
+                  value={values.serviceInterest}
+                  onChange={(event) =>
+                    updateValue(
+                      "serviceInterest",
+                      event.target.value as FormValues["serviceInterest"],
+                    )
+                  }
+                  aria-invalid={Boolean(errors.serviceInterest)}
+                  aria-describedby={describedBy("serviceInterest")}
+                >
+                  <option value="">Noch offen</option>
+                  <option value="marketing">
+                    Leadgenerierung und Performance-Marketing
+                  </option>
+                  <option value="integration">Systemintegration und CRM</option>
+                  <option value="strategie">
+                    Monatliche Wirtschaftlichkeitsanalyse
+                  </option>
+                </select>
+                {fieldError("serviceInterest")}
+              </div>
+              <div className={`${styles.field} ${styles.fullWidth}`}>
                 <label htmlFor={fieldId("challenge")}>
-                  Was kostet Sie im Büro gerade Zeit?
+                  Was möchten Sie verbessern?
                 </label>
                 <textarea
                   id={fieldId("challenge")}
@@ -417,7 +443,7 @@ export default function LeadForm({ enabled }: { enabled: boolean }) {
                     "challenge",
                     `${id}-challenge-hint`,
                   )}
-                  placeholder="Zum Beispiel: Wir verlieren den Überblick, welche Angebote wir noch nachfassen sollten …"
+                  placeholder="Wir möchten sehen, welche Kampagne zu einem Auftrag geführt hat."
                 />
                 <div className={styles.hintRow}>
                   <span className={styles.hint} id={`${id}-challenge-hint`}>
@@ -478,9 +504,6 @@ export default function LeadForm({ enabled }: { enabled: boolean }) {
               <SubmitArrow />
             )}
           </button>
-          <p className={styles.commitment}>
-            Unverbindlich. Persönlich. Ohne Verkaufsskript.
-          </p>
           <noscript>
             <p className={styles.noScript}>
               Bitte aktivieren Sie JavaScript in Ihrem Browser, um das

@@ -13,7 +13,7 @@ export default function Datenschutz() {
         hourlane
       </Link>
       <br />
-      <span className={styles.label}>Entwurf · 14. Oktober 2026</span>
+      <span className={styles.label}>Entwurf · 4. Dezember 2026</span>
       <h1>Datenschutzhinweise</h1>
       <p className={styles.notice}>
         Diese Hinweise beschreiben die Vorbereitung der Website. Sie sind noch
@@ -25,11 +25,12 @@ export default function Datenschutz() {
       <h2>Ihre Anfrage</h2>
       <p>
         Das Formular ist dafür vorgesehen, Name, geschäftlich genutzte
-        E-Mail-Adresse, Unternehmen, optional die Branche und eine kurze
-        Beschreibung des Anliegens zu erfassen. Die Angaben sollen die
-        persönliche Bearbeitung einer angefragten Automatisierungsberatung
-        ermöglichen. Bitte keine Daten Ihrer Kunden oder vertrauliche
-        Dokumentinhalte eintragen.
+        E-Mail-Adresse, Unternehmen und eine kurze Beschreibung des Anliegens zu
+        erfassen. Branche und gewünschter Leistungsbereich sind freiwillige
+        Angaben. Hourlane nutzt diese Informationen, um Ihre Anfrage zu
+        beantworten und ein Gespräch über die gewünschte Leistung vorzubereiten.
+        Bitte keine Daten Ihrer Kunden oder vertrauliche Dokumentinhalte
+        eintragen.
       </p>
       <h2>Verarbeitung und Schutz</h2>
       <p>

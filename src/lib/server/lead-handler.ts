@@ -81,17 +81,16 @@ function clientBucketIdentity(
 }
 
 function digestPayload(lead: LeadSubmission): string {
-  return createHash("sha256")
-    .update(
-      JSON.stringify([
-        lead.name,
-        lead.email,
-        lead.company,
-        lead.industry,
-        lead.challenge,
-      ]),
-    )
-    .digest("hex");
+  const fields = [
+    lead.name,
+    lead.email,
+    lead.company,
+    lead.industry,
+    lead.challenge,
+  ];
+  // Keep the original digest for retries of requests made before service selection existed.
+  if (lead.serviceInterest) fields.push(lead.serviceInterest);
+  return createHash("sha256").update(JSON.stringify(fields)).digest("hex");
 }
 
 export async function handleLeadSubmission(
@@ -211,8 +210,8 @@ export async function handleLeadSubmission(
     }
     await client.query(
       `INSERT INTO hourlane.leads
-       (id, request_id, payload_digest, name, email, company, industry, challenge, privacy_notice_version)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+       (id, request_id, payload_digest, name, email, company, industry, challenge, privacy_notice_version, service_interest)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
       [
         randomUUID(),
         lead.requestId,
@@ -223,6 +222,7 @@ export async function handleLeadSubmission(
         lead.industry || null,
         lead.challenge,
         config.privacyNoticeVersion,
+        lead.serviceInterest || null,
       ],
     );
     await client.query("COMMIT");

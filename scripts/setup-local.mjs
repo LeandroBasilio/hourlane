@@ -27,7 +27,7 @@ await writeFile(
     `RATE_LIMIT_SECRET=${secret}`,
     "LEAD_CAPTURE_ENABLED=true",
     "SITE_LAUNCH_READY=false",
-    "PRIVACY_NOTICE_VERSION=2026-10-14-draft",
+    "PRIVACY_NOTICE_VERSION=2026-12-04-draft",
     "",
   ].join("\n"),
   { flag: "wx", mode: 0o600 },

@@ -6,7 +6,7 @@ import styles from "./SiteHeader.module.css";
 
 const links = [
   { href: "#leistungen", label: "Leistungen" },
-  { href: "#beispiel", label: "Ein Beispiel" },
+  { href: "#beispiel", label: "Branchenbeispiele" },
   { href: "#ablauf", label: "Zusammenarbeit" },
 ];
 
@@ -78,7 +78,7 @@ export function SiteHeader() {
             href="#kontakt"
             onClick={() => setOpen(false)}
           >
-            Sprechen wir darüber{" "}
+            Kontakt{" "}
             <svg
               aria-hidden="true"
               width="18"

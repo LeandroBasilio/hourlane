@@ -26,8 +26,25 @@ export const leadFormSchema = z.object({
     .email("Bitte eine gültige E-Mail-Adresse eingeben."),
   company: singleLine(160, "Der Unternehmensname"),
   industry: z
-    .enum(["", "shk", "handwerk", "dienstleistung", "sonstiges"], {
-      message: "Bitte eine Branche aus der Liste auswählen.",
+    .enum(
+      [
+        "",
+        "shk",
+        "handwerk",
+        "dienstleistung",
+        "handel",
+        "industrie",
+        "technologie",
+        "sonstiges",
+      ],
+      {
+        message: "Bitte eine Branche aus der Liste auswählen.",
+      },
+    )
+    .default(""),
+  serviceInterest: z
+    .enum(["", "marketing", "integration", "strategie"], {
+      message: "Bitte einen Leistungsbereich aus der Liste auswählen.",
     })
     .default(""),
   challenge: z
@@ -37,10 +54,7 @@ export const leadFormSchema = z.object({
     .pipe(
       z
         .string()
-        .min(
-          10,
-          "Bitte die Herausforderung mit mindestens 10 Zeichen beschreiben.",
-        )
+        .min(10, "Bitte Ihr Anliegen mit mindestens 10 Zeichen beschreiben.")
         .max(2000, "Bitte höchstens 2.000 Zeichen verwenden.")
         .refine(
           (value) =>
